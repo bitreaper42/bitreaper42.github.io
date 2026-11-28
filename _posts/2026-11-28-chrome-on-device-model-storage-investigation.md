@@ -26,22 +26,22 @@ anything substantial that would explain the growing usage.
 
 Windows Settings showed this initial storage breakdown:
 
-  Category              Reported size
-  ------------------- ---------------
-  Installed apps              85.9 GB
-  System & reserved           66.5 GB
-  Other                       7.15 GB
-  Temporary files             5.09 GB
+| Category | Reported size |
+| :--- | :--- |
+| Installed apps | 85.9 GB |
+| System & reserved | 66.5 GB |
+| Other | 7.15 GB |
+| Temporary files | 5.09 GB |
 
 The first suspicious category was **System & reserved**. Its expanded
 view showed:
 
-  Component            Reported size
-  ------------------ ---------------
-  System files               41.8 GB
-  Reserved storage            6.5 GB
-  Virtual memory               12 GB
-  Hibernation file           6.17 GB
+| Component | Reported size |
+| :--- | :--- |
+| System files | 41.8 GB |
+| Reserved storage | 6.5 GB |
+| Virtual memory | 12 GB |
+| Hibernation file | 6.17 GB |
 
 Rather than deleting files blindly, I started checking the likely
 contributors.
@@ -75,13 +75,13 @@ DISM /Online /Cleanup-Image /AnalyzeComponentStore
 
 The output reported:
 
-  Component-store metric                 Size
-  ------------------------------- -----------
-  Explorer-reported size             20.82 GB
-  Actual size                        19.48 GB
-  Shared with Windows                 8.13 GB
-  Backups and disabled features      10.97 GB
-  Cache and temporary data          379.91 MB
+| Component-store metric | Size |
+| :--- | :--- |
+| Explorer-reported size | 20.82 GB |
+| Actual size | 19.48 GB |
+| Shared with Windows | 8.13 GB |
+| Backups and disabled features | 10.97 GB |
+| Cache and temporary data | 379.91 MB |
 
 DISM also reported **6 reclaimable packages** and recommended
 component-store cleanup.
@@ -109,50 +109,50 @@ a precise amount of recovered space to DISM.
 I then measured the largest top-level directories on C:. The PowerShell
 scan reported:
 
-  Directory                    Measured size
-  -------------------------- ---------------
-  `C:\Users`                        53.38 GB
-  `C:\Windows`                      39.34 GB
-  `C:\Program Files`                35.13 GB
-  `C:\ProgramData`                  11.74 GB
-  `C:\Program Files (x86)`           5.77 GB
+| Directory | Measured size |
+| :--- | :--- |
+| `C:\Users` | 53.38 GB |
+| `C:\Windows` | 39.34 GB |
+| `C:\Program Files` | 35.13 GB |
+| `C:\ProgramData` | 11.74 GB |
+| `C:\Program Files (x86)` | 5.77 GB |
 
 The user profile was the biggest of these measured directories.
 
 Inside `C:\Users\envy`, the breakdown was:
 
-  Directory       Measured size
-  ------------- ---------------
-  `AppData`            46.64 GB
-  `.ollama`             2.92 GB
-  `Music`               1.06 GB
-  `Videos`              1.05 GB
-  `.vscode`             0.86 GB
-  `Downloads`           0.42 GB
+| Directory | Measured size |
+| :--- | :--- |
+| `AppData` | 46.64 GB |
+| `.ollama` | 2.92 GB |
+| `Music` | 1.06 GB |
+| `Videos` | 1.05 GB |
+| `.vscode` | 0.86 GB |
+| `Downloads` | 0.42 GB |
 
 `AppData` was the clear lead. Its contents were:
 
-  Directory      Measured size
-  ------------ ---------------
-  `Local`             41.70 GB
-  `Roaming`            4.66 GB
-  `NPU`                0.18 GB
-  `LocalLow`           0.12 GB
+| Directory | Measured size |
+| :--- | :--- |
+| `Local` | 41.70 GB |
+| `Roaming` | 4.66 GB |
+| `NPU` | 0.18 GB |
+| `LocalLow` | 0.12 GB |
 
 Inside `AppData\Local`, the largest directories were:
 
-  Directory           Measured size
-  ----------------- ---------------
-  `Google`                 14.38 GB
-  `Microsoft`               7.67 GB
-  `Programs`                6.13 GB
-  `Temp`                    3.22 GB
-  `pip`                     2.62 GB
-  `BraveSoftware`           1.34 GB
-  `Packages`                1.28 GB
-  `MathWorks`               0.96 GB
-  `ms-playwright`           0.88 GB
-  `npm-cache`               0.87 GB
+| Directory | Measured size |
+| :--- | :--- |
+| `Google` | 14.38 GB |
+| `Microsoft` | 7.67 GB |
+| `Programs` | 6.13 GB |
+| `Temp` | 3.22 GB |
+| `pip` | 2.62 GB |
+| `BraveSoftware` | 1.34 GB |
+| `Packages` | 1.28 GB |
+| `MathWorks` | 0.96 GB |
+| `ms-playwright` | 0.88 GB |
+| `npm-cache` | 0.87 GB |
 
 Google Chrome accounted for nearly all of the Google directory: **14.31
 GB**.
@@ -170,16 +170,16 @@ C:\Users\envy\AppData\Local\Google\Chrome\User Data\OptGuideOnDeviceModel
 I measured the main candidate directories rather than assuming the
 largest-looking path was responsible.
 
-  Chrome data directory                     Measured size
-  --------------------------------------- ---------------
-  `OptGuideOnDeviceModel`                    **7.956 GB**
-  `Default\Service Worker\CacheStorage`          1.055 GB
-  `Default\Cache`                                0.268 GB
-  `Profile 1\Cache`                              0.234 GB
-  `Profile 2\Cache`                              0.274 GB
-  `Profile 3\Cache`                              0.302 GB
-  `Profile 5\Cache`                              0.139 GB
-  `Default\Code Cache`                           0.282 GB
+| Chrome data directory | Measured size |
+| :--- | :--- |
+| `OptGuideOnDeviceModel` | **7.956 GB** |
+| `Default\Service Worker\CacheStorage` | 1.055 GB |
+| `Default\Cache` | 0.268 GB |
+| `Profile 1\Cache` | 0.234 GB |
+| `Profile 2\Cache` | 0.274 GB |
+| `Profile 3\Cache` | 0.302 GB |
+| `Profile 5\Cache` | 0.139 GB |
+| `Default\Code Cache` | 0.282 GB |
 
 The directory name strongly suggested that it held data for an on-device
 model feature. The investigation established its name, location, and
@@ -218,10 +218,10 @@ Get-PSDrive C
 
 The recorded figures were:
 
-  C: drive     Before removal   After removal
-  ---------- ---------------- ---------------
-  Used              161.16 GB       153.49 GB
-  Free               21.07 GB        28.74 GB
+| C: drive | Before removal | After removal |
+| :--- | :--- | :--- |
+| Used | 161.16 GB | 153.49 GB |
+| Free | 21.07 GB | 28.74 GB |
 
 That is an increase of **7.67 GB in reported free space**.
 

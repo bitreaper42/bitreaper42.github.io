@@ -1,11 +1,11 @@
 <footer class="site-footer">
   <div class="footer-container">
     <div>
-      <span>&copy; {{ now | date: "%Y" }} {{ site.title }}. Built with Jekyll &amp; GitHub Pages.</span>
+      <span>&copy; {{ "now" | date: "%Y" }} {{ site.title }}. Built with Jekyll &amp; GitHub Pages.</span>
     </div>
     <div class="footer-links">
-      <a href="{{ / | relative_url }}">Home</a>
-      <a href="{{ /about/ | relative_url }}">About</a>
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
       {% if site.github_username %}
       <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a>
       {% endif %}
