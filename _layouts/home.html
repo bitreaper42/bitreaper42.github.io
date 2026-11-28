@@ -1,0 +1,51 @@
+---
+layout: default
+---
+
+<section class="hero-section">
+  <div class="hero-title-group">
+    <h1 class="hero-title">BitReaper</h1>
+    <p class="hero-subtitle">Systems, reverse engineering, and technical storage investigations.</p>
+  </div>
+  <div class="hero-tags">
+    <span class="tag-pill">Windows Internals</span>
+    <span class="tag-pill green">Storage Diagnostics</span>
+    <span class="tag-pill purple">On-Device AI</span>
+    <span class="tag-pill">Reverse Engineering</span>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-heading">
+    <span>Latest Investigations</span>
+  </h2>
+  
+  <ul class="post-list">
+    {% for post in site.posts %}
+    <li class="post-card">
+      <div class="post-card-meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+        {% if post.categories %}
+        <span>&bull;</span>
+        <span>{{ post.categories | join: ", " | capitalize }}</span>
+        {% endif %}
+      </div>
+      <h3 class="post-card-title">
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </h3>
+      {% if post.excerpt %}
+      <div class="post-card-excerpt">
+        {{ post.excerpt | strip_html | truncatewords: 35 }}
+      </div>
+      {% endif %}
+      <div class="post-card-footer">
+        <a href="{{ post.url | relative_url }}" class="read-more-link">Read investigation &rarr;</a>
+      </div>
+    </li>
+    {% else %}
+    <li class="post-card">
+      <p>No posts published yet.</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

@@ -1,9 +1,13 @@
 title: "BitReaper"
 author: "BitReaper"
+github_username: "bitreaper42"
 email: "chaitanyacoder11@gmail.com"
-description: "Notes, technical investigations, and thoughts."
+description: "Systems, reverse engineering, and technical investigations by BitReaper."
 baseurl: ""
 url: "https://bitreaper42.github.io"
-theme: minima
-plugins:
-  - jekyll-feed
+permalink: /:year/:month/:day/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
