@@ -1,0 +1,9 @@
+title: "BitReaper"
+author: "BitReaper"
+email: "chaitanyacoder11@gmail.com"
+description: "Notes, technical investigations, and thoughts."
+baseurl: ""
+url: "https://bitreaper42.github.io"
+theme: minima
+plugins:
+  - jekyll-feed
